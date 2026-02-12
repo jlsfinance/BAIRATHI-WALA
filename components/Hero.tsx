@@ -10,8 +10,8 @@ const Hero: React.FC = () => {
     <div id="home" className="relative w-full min-h-screen flex bg-brand-dark overflow-hidden pt-20">
       
       {/* Background Graphic: The large circular swoosh */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/3 -translate-y-1/2 w-[300px] h-[300px] md:w-[800px] md:h-[800px] border border-gray-700 rounded-full opacity-30 z-0 pointer-events-none"></div>
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/3 -translate-y-1/2 w-[250px] h-[250px] md:w-[600px] md:h-[600px] bg-gradient-to-b from-brand-card to-transparent rounded-full opacity-20 blur-3xl z-0 pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[800px] md:h-[800px] border border-gray-700 rounded-full opacity-20 md:opacity-30 z-0 pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[250px] h-[250px] md:w-[600px] md:h-[600px] bg-gradient-to-b from-brand-card to-transparent rounded-full opacity-20 blur-3xl z-0 pointer-events-none"></div>
       
       {/* Main Content Area */}
       <main className="flex-1 relative flex flex-col justify-between">
@@ -38,14 +38,14 @@ const Hero: React.FC = () => {
                     </span>
                 </h1>
                 
-                <p className="mt-6 text-gray-400 text-base md:text-lg font-light tracking-wide max-w-md border-l-2 md:border-l-2 border-brand-orange pl-4 mx-auto md:mx-0">
+                <p className="mt-6 text-gray-400 text-sm md:text-lg font-light tracking-wide max-w-md border-l-0 md:border-l-2 border-brand-orange pl-0 md:pl-4 mx-auto md:mx-0">
                     Elevate your street style with our curated collection of <span className="text-white font-bold">premium kicks</span>.
                 </p>
 
                 <div className="flex justify-center md:justify-start">
                   <button 
                     onClick={() => document.getElementById('collections')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="mt-10 bg-brand-orange hover:bg-orange-600 text-white px-8 md:px-10 py-4 font-bold text-sm tracking-widest uppercase rounded shadow-lg shadow-orange-500/20 transition-all flex items-center gap-3 group"
+                    className="mt-8 md:mt-10 bg-brand-orange hover:bg-orange-600 text-white px-8 md:px-10 py-4 font-bold text-xs md:text-sm tracking-widest uppercase rounded shadow-lg shadow-orange-500/20 transition-all flex items-center gap-3 group"
                   >
                       Shop Now
                       <span className="group-hover:translate-x-1 transition-transform"><ArrowRight /></span>
@@ -55,17 +55,17 @@ const Hero: React.FC = () => {
           </div>
 
           {/* Large Image (Center/Right) */}
-          <div className="relative w-full md:w-7/12 h-[40vh] md:h-auto flex items-center justify-center z-20 perspective-1000 mt-8 md:mt-0">
+          <div className="relative w-full md:w-7/12 h-[35vh] md:h-auto flex items-center justify-center z-20 perspective-1000 mt-8 md:mt-0">
             
             {/* The Floating Shoe */}
-            <div className="relative w-full max-w-[450px] md:max-w-[600px] aspect-square flex items-center justify-center">
+            <div className="relative w-full max-w-[280px] sm:max-w-[450px] md:max-w-[600px] aspect-square flex items-center justify-center">
               {/* Decorative Circle behind shoe */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-white/5 rounded-full blur-2xl"></div>
               
               <img 
                   src={mainShoeImage} 
                   alt="Main Feature Shoe" 
-                  className="w-full h-full object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] animate-float z-20 transition-all duration-700"
+                  className="w-full h-full object-contain drop-shadow-[0_20px_20px_rgba(0,0,0,0.5)] md:drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] animate-float z-20 transition-all duration-700"
                   style={{ 
                       transform: 'rotate(-15deg)',
                   }}
@@ -96,7 +96,7 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Bottom Carousel - Infinite Loop */}
-        <div className="w-full h-auto pb-8 relative z-30 overflow-hidden group mt-12 md:mt-8">
+        <div className="w-full h-auto pb-6 md:pb-8 relative z-30 overflow-hidden group mt-4 md:mt-8">
             <div className="flex items-center justify-between mb-4 px-6 md:px-12">
                 <div className="flex items-center gap-4">
                   <div className="w-8 md:w-12 h-[2px] bg-brand-orange"></div>

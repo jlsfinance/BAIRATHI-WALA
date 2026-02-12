@@ -16,16 +16,16 @@ const AdminPanel: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex justify-end animate-fade-in">
-      <div className="w-full md:w-[600px] bg-brand-card h-full overflow-y-auto p-8 shadow-2xl border-l border-white/10 relative">
+      <div className="w-full md:w-[600px] bg-brand-card h-full overflow-y-auto p-4 md:p-8 shadow-2xl border-l border-white/10 relative">
         <button 
           onClick={() => setIsAdminOpen(false)} 
-          className="absolute top-6 right-6 text-gray-400 hover:text-white bg-white/10 w-8 h-8 rounded-full flex items-center justify-center transition-colors"
+          className="absolute top-4 right-4 md:top-6 md:right-6 text-gray-400 hover:text-white bg-white/10 w-8 h-8 rounded-full flex items-center justify-center transition-colors"
         >
           ✕
         </button>
         
-        <h2 className="text-3xl font-black text-white mb-2">ADMIN DASHBOARD</h2>
-        <div className="flex gap-6 border-b border-white/10 mb-8">
+        <h2 className="text-2xl md:text-3xl font-black text-white mb-2">ADMIN DASHBOARD</h2>
+        <div className="flex gap-6 border-b border-white/10 mb-6 md:mb-8">
             <button 
                 onClick={() => setActiveTab('PRODUCTS')}
                 className={`pb-3 text-xs font-bold tracking-widest ${activeTab === 'PRODUCTS' ? 'text-brand-orange border-b-2 border-brand-orange' : 'text-gray-500'}`}
@@ -41,9 +41,9 @@ const AdminPanel: React.FC = () => {
         </div>
 
         {activeTab === 'PRODUCTS' ? (
-            <div className="space-y-8">
+            <div className="space-y-6 md:space-y-8">
                 {/* Hero Image Editor */}
-                <div className="p-6 bg-brand-dark/80 rounded-xl border border-white/5">
+                <div className="p-4 md:p-6 bg-brand-dark/80 rounded-xl border border-white/5">
                     <h3 className="text-white font-bold mb-4 flex items-center gap-2">
                         <span className="w-2 h-2 bg-brand-orange rounded-full"></span>
                         Hero Section Image
@@ -57,7 +57,7 @@ const AdminPanel: React.FC = () => {
                 </div>
 
                 {/* Shoes Editor */}
-                <div className="space-y-6">
+                <div className="space-y-4 md:space-y-6">
                     {shoes.map((shoe) => (
                         <div key={shoe.id} className="p-4 bg-brand-dark/50 rounded-xl border border-white/5 hover:border-brand-orange/30 transition-colors">
                             <div className="flex gap-4 mb-4">
@@ -91,7 +91,7 @@ const AdminPanel: React.FC = () => {
                                             type="color"
                                             value={shoe.color}
                                             onChange={(e) => updateShoe(shoe.id, { color: e.target.value })}
-                                            className="h-8 w-8 rounded cursor-pointer"
+                                            className="h-8 w-8 rounded cursor-pointer shrink-0"
                                         />
                                         <input 
                                             value={shoe.color}
@@ -157,7 +157,7 @@ const AdminPanel: React.FC = () => {
                         </div>
 
                         {/* Actions */}
-                        <div className="flex gap-2 justify-end">
+                        <div className="flex flex-wrap gap-2 justify-end">
                             {STATUS_FLOW.map((status, index) => {
                                 const currentIndex = STATUS_FLOW.indexOf(order.status);
                                 if (index <= currentIndex) return null; // Hide past statuses

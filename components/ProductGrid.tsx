@@ -28,7 +28,6 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
         Object.values(shoe.stock).every(qty => qty === 0), 
     [shoe.stock]);
 
-    // Ensure we have at least 1 image and filter out any empty strings/falsy values
     const rawImages = shoe.images && shoe.images.length > 0 ? shoe.images.filter(img => !!img) : [shoe.image].filter(img => !!img);
     const images = rawImages.length > 0 ? rawImages : [PLACEHOLDER_IMAGE];
     
@@ -79,7 +78,7 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                 tabIndex={0}
                 aria-label={`View details for ${shoe.name}`}
                 onKeyDown={handleKeyDown}
-                className="relative aspect-[4/5] bg-brand-card rounded-2xl overflow-hidden mb-4 cursor-pointer shadow-lg group-hover:shadow-2xl transition-all duration-500 ease-in-out focus:outline-none focus:ring-4 focus:ring-brand-orange/50"
+                className="relative aspect-[4/5] bg-brand-card rounded-2xl overflow-hidden mb-3 md:mb-4 cursor-pointer shadow-lg group-hover:shadow-2xl transition-all duration-500 ease-in-out focus:outline-none focus:ring-4 focus:ring-brand-orange/50"
                 onClick={onClick}
             >
                 {/* Background Color Blob */}
@@ -89,12 +88,12 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                     aria-hidden="true"
                 ></div>
                 
-                {/* Skeleton Loader for current image */}
+                {/* Skeleton Loader */}
                 {!loadedIndices[currentImageIdx] && (
                     <div className="absolute inset-0 bg-white/5 animate-pulse z-10" aria-hidden="true"></div>
                 )}
 
-                {/* Image Stack for Smooth Cross-fade Transition */}
+                {/* Image Stack */}
                 {images.map((img, idx) => (
                     <img 
                         key={idx}
@@ -117,8 +116,8 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                 {/* Out of Stock Overlay */}
                 {isOutOfStock && (
                     <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-[2px]">
-                        <span className="bg-white text-brand-dark px-4 py-2 font-black text-[10px] uppercase tracking-[0.2em] shadow-xl">
-                            Out of Stock
+                        <span className="bg-white text-brand-dark px-2 md:px-4 py-1 md:py-2 font-black text-[9px] md:text-[10px] uppercase tracking-[0.2em] shadow-xl text-center">
+                            Sold Out
                         </span>
                     </div>
                 )}
@@ -126,7 +125,6 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                 {/* Carousel Controls - Only if multiple images and NOT out of stock */}
                 {images.length > 1 && !isOutOfStock && (
                     <>
-                        {/* Left Arrow */}
                         <button 
                             onClick={prevImage}
                             className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 hover:bg-brand-orange transition-all duration-300 z-20 focus:opacity-100 focus:bg-brand-orange focus:outline-none"
@@ -134,8 +132,6 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                         >
                             <ChevronLeft />
                         </button>
-
-                        {/* Right Arrow */}
                         <button 
                             onClick={nextImage}
                             className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 hover:bg-brand-orange transition-all duration-300 z-20 focus:opacity-100 focus:bg-brand-orange focus:outline-none"
@@ -149,10 +145,10 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                 {/* Hover Overlay Gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out pointer-events-none"></div>
 
-                {/* Bottom Action Button - Slides up smoothly */}
-                <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out z-20">
+                {/* Bottom Action Button - Slides up smoothly (Hidden on Mobile touch) */}
+                <div className="hidden md:block absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out z-20">
                     <button 
-                        tabIndex={-1} // Handled by parent container click
+                        tabIndex={-1}
                         className={`w-full text-[10px] font-black uppercase py-3.5 tracking-[0.2em] transition-all shadow-xl rounded-lg ${
                             isOutOfStock 
                             ? 'bg-gray-800 text-gray-500 cursor-not-allowed' 
@@ -165,15 +161,15 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                 </div>
 
                 {/* Premium / Out of Stock Badges */}
-                <div className="absolute top-4 left-4 flex flex-col gap-2 z-20 pointer-events-none">
+                <div className="absolute top-2 left-2 md:top-4 md:left-4 flex flex-col gap-2 z-20 pointer-events-none">
                     {shoe.price > 10000 && (
-                        <div className="bg-brand-dark/90 backdrop-blur text-white text-[9px] font-black px-2.5 py-1 uppercase tracking-widest rounded border border-white/10 shadow-lg">
+                        <div className="bg-brand-dark/90 backdrop-blur text-white text-[8px] md:text-[9px] font-black px-2 py-0.5 md:px-2.5 md:py-1 uppercase tracking-widest rounded border border-white/10 shadow-lg">
                             PREMIUM
                         </div>
                     )}
                 </div>
                 
-                {/* Heart Icon - Transitions in smoothly */}
+                {/* Heart Icon - Always visible on mobile, hover on desktop */}
                 <div 
                     role="button"
                     tabIndex={0}
@@ -183,9 +179,9 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
                         toggleWishlist(shoe.id); 
                     }}
                     onKeyDown={handleWishlistKeyDown}
-                    className={`absolute top-4 right-4 p-2.5 backdrop-blur-md rounded-full transition-all duration-500 z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-orange ${
-                        isHovered || isWishlisted ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 md:-translate-y-2 scale-75'
-                    } ${isWishlisted ? 'bg-brand-orange text-white' : 'bg-white/10 text-white hover:bg-brand-orange shadow-lg'}`}
+                    className={`absolute top-2 right-2 md:top-4 md:right-4 p-2 md:p-2.5 backdrop-blur-md rounded-full transition-all duration-500 z-30 cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-orange ${
+                        isHovered || isWishlisted ? 'md:opacity-100 md:translate-y-0 md:scale-100' : 'md:opacity-0 md:-translate-y-2 md:scale-75'
+                    } opacity-100 ${isWishlisted ? 'bg-brand-orange text-white' : 'bg-white/10 text-white hover:bg-brand-orange shadow-lg'}`}
                 >
                     <HeartIcon filled={isWishlisted} />
                 </div>
@@ -193,18 +189,18 @@ const GridProductCard: React.FC<{ shoe: Shoe; onClick: () => void }> = ({ shoe, 
 
             {/* Product Info */}
             <div className="space-y-1 px-1 pb-2">
-                <div className="flex justify-between items-start gap-2">
-                    <h3 className={`font-black text-sm tracking-tight transition-colors cursor-pointer truncate ${
+                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-1 md:gap-2">
+                    <h3 className={`font-black text-xs md:text-sm tracking-tight transition-colors cursor-pointer truncate ${
                         isOutOfStock ? 'text-gray-500' : 'text-white group-hover:text-brand-orange'
                     }`}>
                         {shoe.name}
                     </h3>
-                    <span className={`font-black text-sm shrink-0 ${isOutOfStock ? 'text-gray-600' : 'text-brand-orange'}`}>
+                    <span className={`font-black text-xs md:text-sm shrink-0 ${isOutOfStock ? 'text-gray-600' : 'text-brand-orange'}`}>
                         <span className="sr-only">Price: </span>₹{shoe.price.toLocaleString('en-IN')}
                     </span>
                 </div>
                 <div className="flex justify-between items-center">
-                    <p className="text-gray-500 text-[10px] uppercase font-bold tracking-widest">{shoe.category}</p>
+                    <p className="text-gray-500 text-[9px] md:text-[10px] uppercase font-bold tracking-widest truncate max-w-[70%]">{shoe.category}</p>
                     <div className="flex items-center gap-1" aria-label={`Rating: ${shoe.rating} out of 5`}>
                         <StarRating rating={shoe.rating} />
                     </div>
@@ -224,7 +220,6 @@ const ProductGrid: React.FC = () => {
 
   const categories = ['ALL', 'MEN', 'WOMEN', 'KIDS', 'LIMITED EDITION'];
 
-  // Extract all available sizes from all shoes
   const availableSizes = useMemo(() => {
       const sizes = new Set<string>();
       shoes.forEach(shoe => {
@@ -233,11 +228,8 @@ const ProductGrid: React.FC = () => {
       return Array.from(sizes).sort();
   }, [shoes]);
 
-  // Filter and Sort Logic
   const filteredShoes = useMemo(() => {
     let result = [...shoes];
-
-    // 1. Category Filter
     if (activeCategory !== 'ALL') {
       if (activeCategory === 'LIMITED EDITION') {
         result = result.filter(shoe => shoe.price > 15000);
@@ -245,46 +237,24 @@ const ProductGrid: React.FC = () => {
         result = result.filter(shoe => shoe.category.toUpperCase().includes(activeCategory));
       }
     }
-
-    // 2. Price Filter
     if (priceFilter !== 'ALL') {
       switch (priceFilter) {
-        case 'UNDER_5K':
-          result = result.filter(shoe => shoe.price < 5000);
-          break;
-        case '5K_10K':
-          result = result.filter(shoe => shoe.price >= 5000 && shoe.price <= 10000);
-          break;
-        case 'ABOVE_10K':
-          result = result.filter(shoe => shoe.price > 10000);
-          break;
+        case 'UNDER_5K': result = result.filter(shoe => shoe.price < 5000); break;
+        case '5K_10K': result = result.filter(shoe => shoe.price >= 5000 && shoe.price <= 10000); break;
+        case 'ABOVE_10K': result = result.filter(shoe => shoe.price > 10000); break;
       }
     }
-
-    // 3. Size Filter
     if (sizeFilter !== 'ALL') {
         result = result.filter(shoe => {
             const stock = shoe.stock[sizeFilter];
             return stock !== undefined && stock > 0;
         });
     }
-
-    // 4. Sorting
     switch (sortBy) {
-      case 'PRICE_LOW':
-        result.sort((a, b) => a.price - b.price);
-        break;
-      case 'PRICE_HIGH':
-        result.sort((a, b) => b.price - a.price);
-        break;
-      case 'RATING':
-        result.sort((a, b) => b.rating - a.rating);
-        break;
-      default:
-        // Keep original order
-        break;
+      case 'PRICE_LOW': result.sort((a, b) => a.price - b.price); break;
+      case 'PRICE_HIGH': result.sort((a, b) => b.price - a.price); break;
+      case 'RATING': result.sort((a, b) => b.rating - a.rating); break;
     }
-
     return result;
   }, [shoes, activeCategory, priceFilter, sortBy, sizeFilter]);
 
@@ -322,7 +292,6 @@ const ProductGrid: React.FC = () => {
 
         {/* Dropdowns */}
         <div className="flex w-full lg:w-auto justify-center md:justify-end gap-3">
-            {/* Sort Filter */}
             <div className="relative flex-1 md:flex-none">
                 <select 
                     value={sortBy} 
@@ -342,8 +311,8 @@ const ProductGrid: React.FC = () => {
         </div>
       </div>
 
-      {/* Product Grid */}
-      <div id="product-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10" role="list">
+      {/* Product Grid - 2 cols on mobile, 4 cols on lg */}
+      <div id="product-grid" className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10" role="list">
         {filteredShoes.length > 0 ? (
           filteredShoes.map((shoe) => (
              <div key={shoe.id} role="listitem">
